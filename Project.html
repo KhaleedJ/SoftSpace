@@ -437,7 +437,7 @@ document.getElementById('cf').onclick=function(){var ok=document.getElementById(
 if(!slot){ok.style.display='block';ok.textContent='Pick a time first.';return}
 if(editing){
 booked.tr.cells[0].firstChild.textContent=slot;booked.tr.cells[4].textContent='Rescheduled';
-var w2=renderWk();editing=false;this.disabled=true;this.textContent='Confirm free session';
+var w2=renderWk();updateRequest(booked.id,slot);editing=false;this.disabled=true;this.textContent='Confirm free session';
 document.getElementById('ced').hidden=false;
 ok.style.display='block';ok.textContent='Schedule updated. All sessions now take place '+(w2?'every '+w2.day+' at '+w2.time:slot)+' with '+cur[0]+'.';return}
 var who=A[Math.random()*8|0]+' '+B[Math.random()*8|0];
@@ -446,7 +446,8 @@ var sb=document.getElementById('sb');[].forEach.call(sb.children,function(r){r.c
 var tr=document.createElement('tr');tr.className='new';
 [slot,cur[0],who,'Free','Confirmed'].forEach(function(v,i){var td=document.createElement('td');if(i===0){var b=document.createElement('b');b.textContent=v;td.appendChild(b)}else td.textContent=v;tr.appendChild(td)});
 sb.appendChild(tr);document.getElementById('sch').hidden=false;
-booked={tr:tr,who:who};renderWk();
+booked={tr:tr,who:who,id:null};renderWk();
+saveRequest({type:'booking',alias:who,therapist:cur[0],slot:slot,note:document.getElementById('nt').value}).then(function(r){booked.id=r.id;ok.textContent+=' Request ID: '+r.id+(r.local?' (saved on this device only, no server connected).':'.')});
 document.getElementById('ced').hidden=false;
 this.disabled=true};
 document.getElementById('ced').onclick=function(){
@@ -487,6 +488,14 @@ tx.value='';cnt.textContent='0';rating=0;sel.value='';paint();newAlias();
 msg.textContent='Thank you. Your feedback is now on the page.'};
 newAlias();
 })();
+// saving requests: sends to requests.php (MySQL in XAMPP). If no server is reachable, keeps a copy on this device only.
+function saveRequest(rec){
+return fetch('requests.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})
+.then(function(r){if(!r.ok)throw 0;return r.json()})
+.catch(function(){var q=[];try{q=JSON.parse(localStorage.getItem('softspace-requests')||'[]')}catch(e){}
+rec.id='LOCAL-'+(q.length+1);rec.local=true;q.push(rec);try{localStorage.setItem('softspace-requests',JSON.stringify(q))}catch(e){}return rec})}
+function updateRequest(id,slot){if(!id||String(id).indexOf('LOCAL-')===0)return;
+fetch('requests.php?id='+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot:slot})}).catch(function(){})}
 // MindBuddy chatbot (ported from the Python version)
 (function(){
 var happyW=["good","great","happy","fine","amazing","excited","awesome","well"],
@@ -544,10 +553,12 @@ var hrs=sleepHours(v);sv=hrs;
 if(hrs!==null){say(hrs<6?'That is a bit short. Try to rest more tonight.':'Good, sleep really helps your mind.')}
 else say('No problem, we can skip this question.');
 ask()
-}else if(st===2){var a=t.trim();
-if(a==='yes'||a==='y'){say('Okay, your request has been sent. Your therapist will respond to you urgently.');giveAdvice()}
-else say('No problem. I am here if you change your mind.');
-say('Take care, '+name+'!');st=3;inp.disabled=snd.disabled=true;rst.hidden=false}}
+}else if(st===2){var a=t.trim();st=3;inp.disabled=snd.disabled=true;
+var fin=function(){say('Take care, '+name+'!');rst.hidden=false};
+if(a==='yes'||a==='y'){saveRequest({type:'advice_request',alias:name,mood:fv,sleep_hours:sv,danger:danger}).then(function(r){
+say(r.local?'Your request was saved on this device only, because no server is connected.\nRequest ID: '+r.id:'Okay, your request has been sent. Your therapist will respond to you urgently.\nRequest ID: '+r.id);
+giveAdvice();fin()})}
+else{say('No problem. I am here if you change your mind.');fin()}}}
 function submit(){var v=inp.value.trim();if(!v||st===3)return;say(v,true);inp.value='';setTimeout(function(){handle(v)},350)}
 function toggle(open){pan.hidden=!open;btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'💬';
 if(open){if(!started){started=true;start()}inp.focus()}}
