@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Softspace – anonymous online therapy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-in">
+    <div class="breath" aria-hidden="true"><span></span><span></span><span></span><b></b><small id="bl">breathe in</small></div>
+    <h1 data-e>You don’t need a name to be heard.</h1>
+    <p data-e>Talk with a licensed therapist online, without giving your name, your number, or your reasons. Take it at your own pace.</p>
+    <div class="cta"><button data-start>Begin anonymously</button><button class="ghost" onclick="document.getElementById('how').scrollIntoView()">See how it works</button></div>
+  </div>
+</header>
+
+<section id="how">
+  <h2 data-e>Three quiet steps</h2>
+  <p class="lead" data-e>No forms about your history. No account tied to your identity. Start with a chat and decide what comes next.</p>
+  <div class="steps">
+    <div class="step"><i class="dot" style="background:var(--lav)"></i><h3 data-e>Get an alias</h3><p data-e>We give you a random name for the session. Nothing links it back to you.</p></div>
+    <div class="step"><i class="dot" style="background:var(--sage)"></i><h3 data-e>Share what’s heavy</h3><p data-e>Write or talk about anything, from a rough week to something you’ve carried for years.</p></div>
+    <div class="step"><i class="dot" style="background:var(--peach)"></i><h3 data-e>Choose your pace</h3><p data-e>Continue with the same therapist, switch, or pause. You are always in control.</p></div>
+  </div>
+</section>
+
+<section id="topics">
+  <h2 data-e>Common concerns</h2>
+  <p class="lead" data-e>Whatever you’re facing, you're heard, you're seen.</p>
+  <div class="topics">
+    <span data-e>Anxiety</span><span data-e>Depression</span><span data-e>Panic attacks</span><span data-e>Burnout</span><span data-e>Grief and loss</span><span data-e>Trauma</span><span data-e>Loneliness</span><span data-e>Relationships</span><span data-e>Sleep trouble</span><span data-e>Self-worth</span><span data-e>OCD</span><span data-e>Just needing to talk</span>
+  </div>
+</section>
+
+<section id="privacy" class="privacy">
+  <div>
+    <h2 data-e>Private by design</h2>
+    <ul>
+      <li data-e>No real name, email, or phone number required.</li>
+      <li data-e>Conversations are encrypted and deleted when you choose.</li>
+      <li data-e>We never sell or share what you write.</li>
+      <li data-e>Leave at any moment. Nothing follows you.</li>
+    </ul>
+  </div>
+  <div class="quote" data-e>“I said things here I had never said out loud. It was the first time I felt lighter.”</div>
+</section>
+
+<section id="feedback">
+  <h2 data-e>Kind words about our therapists</h2>
+  <p class="lead" data-e>Shared anonymously by people who took the first step. Names are session aliases, never real names.</p>
+  <div class="fgrid">
+
+    <article class="fb">
+      <div class="stars">★★★★★</div>
+      <blockquote data-e>“Dr. Whitfield never rushed me. For the first time, my anxiety felt like something I could understand.”</blockquote>
+      <footer>
+        <div class="av" style="background:var(--lav)">QW</div>
+        <div class="who"><b>Quiet Willow</b><span>about Dr. Eleanor Whitfield · Anxiety</span></div>
+      </footer>
+    </article>
+
+    <article class="fb">
+      <div class="stars">★★★★★</div>
+      <blockquote data-e>“Daniel helped me finally say no at work without guilt. I sleep better and feel like myself again.”</blockquote>
+      <footer>
+        <div class="av" style="background:var(--peach)">GR</div>
+        <div class="who"><b>Gentle River</b><span>about Daniel Okafor, RP · Burnout</span></div>
+      </footer>
+    </article>
+
+    <article class="fb">
+      <div class="stars">★★★★★</div>
+      <blockquote data-e>“I lost my mother last year. Lucía sat with me through it without ever trying to fix me.”</blockquote>
+      <footer>
+        <div class="av" style="background:var(--sage)">SF</div>
+        <div class="who"><b>Soft Fern</b><span>about Lucía Navarro · Grief</span></div>
+      </footer>
+    </article>
+
+    <article class="fb">
+      <div class="stars">★★★★☆</div>
+      <blockquote data-e>“Staying anonymous made it easier to be honest. I opened up faster than I ever thought I could.”</blockquote>
+      <footer>
+        <div class="av" style="background:var(--lav)">CL</div>
+        <div class="who"><b>Calm Lantern</b><span>about Dr. Sabine Keller · Trauma</span></div>
+      </footer>
+    </article>
+
+  </div>
+
+  <div class="fform">
+    <h3 data-e>Share your experience</h3>
+    <p data-e>Tell others how your session went. You’ll appear under a random alias, never your real name.</p>
+    <label for="ft">Which therapist?</label>
+    <select id="ft"><option value="">Choose a therapist</option></select>
+    <label id="rl">Your rating</label>
+    <div class="rate" id="rt" role="radiogroup" aria-labelledby="rl"></div>
+    <label for="fx">Your feedback</label>
+    <textarea id="fx" maxlength="280" placeholder="What helped? What would you tell someone starting out?"></textarea>
+    <div class="fmeta"><span>Posting as <b id="fal"></b></span><span><span id="fc2">0</span>/280</span></div>
+    <button id="fsub">Post feedback</button>
+    <p id="fm" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="find">
+  <button class="back" onclick="location.hash=''">← Back to home</button>
+  <h2 data-e>Find someone to talk to</h2>
+  <p class="lead" data-e>Licensed therapists from around the world, all available online and anonymously. Prices shown are 50% off your first month.</p>
+  <div class="note">Sample profiles: these therapists, prices and reviews are fictional placeholders. Replace them with your real data before launch.</div>
+  <div class="sbar">
+    <select id="fc" aria-label="Concern"><option value="">All concerns</option><option>Anxiety</option><option>Depression</option><option>Trauma</option><option>Burnout</option><option>Relationships</option><option>Teen / Child</option><option>Sleep</option><option>Grief</option></select>
+    <select id="fk" aria-label="Country"><option value="">All countries</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>Brazil</option><option>Australia</option><option>Spain</option><option>Singapore</option><option>United Arab Emirates</option></select>
+    <button id="fs">Search</button>
+  </div>
+  <div id="tl"></div>
+  <p id="none">No therapists match that search. Try another concern or country.</p>
+</section>
+
+<section id="book">
+  <button class="back" onclick="location.hash='#therapists'">← Back to therapists</button>
+  <div class="free"><b data-e>Your first session is a free trial</b><span data-e>No card information needed. Book now and decide later whether you want to continue.</span></div>
+  <div class="bk-card">
+    <div class="sum" id="bs"></div>
+    <h3 data-e>Pick a time</h3>
+    <div class="slots" id="slots"></div>
+    <label for="nt" data-e>Anything you would like your therapist to know? (optional)</label>
+    <textarea id="nt" placeholder="You can leave this empty. No name needed."></textarea>
+    <div class="pl" id="pl"></div>
+    <div class="acts"><button id="cf">Confirm free session</button><button id="ced" class="ghost" hidden>Edit time</button></div>
+    <p id="ok"></p>
+    <div id="sch" hidden>
+      <h3>Your schedule</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Time</th><th>Therapist</th><th>Booked as</th><th>Price</th><th>Status</th></tr></thead>
+        <tbody id="sb"></tbody>
+      </table></div>
+    </div>
+    <div id="wk"></div>
+  </div>
+</section>
+
+<div class="crisis">
+  <h3 data-e>If you’re in immediate danger</h3>
+  <p data-e>Online chat is not an emergency service. If you may hurt yourself or someone else, call your local emergency number now or reach out to a crisis line in your country, or go to the nearest emergency room.</p>
+</div>
+
+<footer data-e>Softspace is a supportive space, not a replacement for emergency care. Take care of yourself.</footer>
+
+<div class="modal" id="m" role="dialog" aria-modal="true" aria-label="Your anonymous alias">
+  <div class="box">
+    <i class="dot" style="width:46px;height:46px;margin:0 auto 10px;background:radial-gradient(circle at 35% 30%,var(--peach),var(--lav));animation:breathe 6s ease-in-out infinite"></i>
+    <p>Your name for this session</p>
+    <div class="alias" id="al"></div>
+    <p>Only you can see this. It disappears when you leave.</p>
+    <button id="go">Enter the chat room</button>
+    <button class="ghost" id="cl" style="margin-top:8px">Not now</button>
+  </div>
+</div>
+
+<div id="cbot">
+  <div id="cpan" role="dialog" aria-label="MindBuddy chat" hidden>
+    <div class="cbh"><div><b>MindBuddy</b><span>A friendly chatbot, not a therapist</span></div><button id="cclose" aria-label="Close chat">Close</button></div>
+    <div id="clog" aria-live="polite"></div>
+    <button id="crst" class="ghost" hidden>Start over</button>
+    <div class="cbi"><input id="cin" type="text" placeholder="Type here…" aria-label="Your message" autocomplete="off"><button id="csend">Send</button></div>
+  </div>
+  <button id="cbtn" aria-label="Open MindBuddy chat" aria-expanded="false">💬</button>
+</div>
+
+<div id="bar">
+  <button id="ed">Edit page</button>
+  <button id="rs" hidden>Reset</button>
+  <button id="th">Dark / light</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
